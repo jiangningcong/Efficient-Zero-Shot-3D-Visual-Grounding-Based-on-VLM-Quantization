@@ -133,33 +133,6 @@ python eval/eval_scanrefer.py
 | W4A16-GPTQ | Data-driven PTQ | Small calibration dataset | Best accuracy-efficiency trade-off |
 | W4A16-AWQ | Data-driven PTQ | Small calibration dataset | Activation-aware, highest throughput |
 
-## Key Experimental Results
-All experiments were conducted on an NVIDIA RTX 4090 24GB GPU.
-
-### Efficiency Metrics
-| Model | PPL | VRAM Usage | Decoding Throughput | Avg Latency |
-|-------|-----|------------|---------------------|-------------|
-| Baseline (FP16) | 12.5073 | 15.45 GB | 611.39 tokens/s | 0.4187 s |
-| FP8-Dynamic | 12.6009 | 9.38 GB | 900.56 tokens/s | 0.2843 s |
-| W4A16-GPTQ | 13.0749 | 6.44 GB | 1615.15 tokens/s | 0.1585 s |
-| W4A16-AWQ | 13.5278 | 6.44 GB | 1634.47 tokens/s | 0.1566 s |
-| W4A16-RTN | 13.4005 | 6.43 GB | 1565.70 tokens/s | 0.1635 s |
-
-### 3D Visual Grounding Accuracy (ScanRefer Validation Set)
-| Model | Acc@0.25 | Acc@0.5 | Unique@0.25 | Multiple@0.25 |
-|-------|----------|---------|-------------|---------------|
-| Baseline (FP16) | 43.26% | 38.87% | 72.47% | 33.40% |
-| FP8-Dynamic | 42.84% | 38.30% | 73.03% | 32.64% |
-| W4A16-GPTQ | 42.13% | 37.59% | 71.35% | 32.26% |
-| W4A16-AWQ | 40.71% | 36.31% | 71.91% | 30.17% |
-| W4A16-RTN | 39.57% | 35.46% | 68.54% | 29.79% |
-
-### Key Findings
-- **FP8-Dynamic** achieves the best balance: only 0.42% accuracy drop with 39.3% VRAM reduction and 47.3% throughput improvement
-- **W4A16-GPTQ** is the best choice for 8GB GPUs: 58.3% VRAM reduction with only 1.13% accuracy drop
-- All quantization methods perform significantly better on single-object scenes than multi-object scenes
-- Complex spatial reasoning tasks are more sensitive to quantization than simple object recognition
-
 ## Citation
 If you find this work useful, please cite both the original SeeGround paper and our quantization extension:
 ```bibtex
